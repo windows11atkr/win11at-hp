@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows11at - Material 3 Expressive Wiki</title>
+
+    <!-- Google Fonts: 見出しに表現力豊かなセリフ＆ディスプレイ、本文に可読性の高いNoto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Material Symbols Rounded (Expressiveな丸みのあるアイコン) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Shippori Mincho"', 'serif'],
+                        serif: ['"Shippori Mincho"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        // Material 3 Expressive 水色（Cyan / Sky）ベースカラーシステム
+                        m3: {
+                            primary: '#006780',           // プライマリ（深い水色）
+                            onPrimary: '#ffffff',
+                            primaryContainer: '#b8eaff',  // プライマリコンテナ（明るい水色）
+                            onPrimaryContainer: '#001f28',
+                            secondary: '#4c626b',
+                            secondaryContainer: '#cfe6f1',
+                            onSecondaryContainer: '#071e26',
+                            tertiary: '#5b5b7e',          // アクセント（ラベンダーブルー）
+                            tertiaryContainer: '#e1e0ff',
+                            onTertiaryContainer: '#181837',
+                            surface: '#f5fafd',           // ベース背景（ごく淡い水色）
+                            surfaceContainerLowest: '#ffffff',
+                            surfaceContainerLow: '#eff4f8',
+                            surfaceContainer: '#e9eff2',
+                            surfaceContainerHigh: '#e3e9ec',
+                            surfaceContainerHighest: '#dde3e7',
+                            onSurface: '#171c1e',
+                            onSurfaceVariant: '#40484c',
+                            outline: '#70787c',
+                            outlineVariant: '#bfc8cc',
+                        }
+                    },
+                    borderRadius: {
+                        'm3-sm': '12px',
+                        'm3-md': '16px',
+                        'm3-lg': '24px',
+                        'm3-xl': '28px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* スムーズスクロールと基本スタイル */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5fafd;
+            color: #171c1e;
+            font-feature-settings: "palt";
+        }
+
+        /* Material Symbols アイコンの微調整 */
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            user-select: none;
+        }
+
+        .icon-outline {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Expressiveな弾力のあるトランジション */
+        .m3-spring {
+            transition: all 0.35s cubic-bezier(0.2, 0.0, 0, 1.0);
+        }
+
+        .m3-hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(0, 103, 128, 0.14);
+        }
+
+        /* Wikiリンク風スタイル（M3仕様） */
+        .wiki-link {
+            color: #006780;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1.5px solid rgba(0, 103, 128, 0.3);
+            padding: 0 2px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .wiki-link:hover {
+            background-color: #b8eaff;
+            color: #001f28;
+            border-bottom-color: #006780;
+        }
+
+        /* 見出しのアンカージャンプ時の余白確保 */
+        h2[id], h3[id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eff4f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bfc8cc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #006780;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-m3-primaryContainer selection:text-m3-onPrimaryContainer">
+
+    <!-- Material 3 Top App Bar (Wikipedia風の検索・タブ要素も統合) -->
+    <header class="sticky top-0 z-40 bg-m3-surface/90 backdrop-blur-md border-b border-m3-outlineVariant/50">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- ロゴ＆Wikiタイトル -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-rounded text-2xl">menu_book</span>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-lg tracking-tight text-m3-onSurface leading-none">
+                        Wiki<span class="text-m3-primary">Expressive</span>
+                    </div>
+                    <div class="text-[11px] text-m3-onSurfaceVariant font-medium">フリー百科事典風アーカイブ</div>
+                </div>
+            </div>
+
+            <!-- 擬似検索バー（M3 Search Bar） -->
+            <div class="hidden md:flex items-center flex-1 max-w-md bg-m3-surfaceContainerHigh hover:bg-m3-surfaceContainerHighest focus-within:bg-white focus-within:ring-2 focus-within:ring-m3-primary rounded-full px-4 py-2 m3-spring">
+                <span class="material-symbols-rounded icon-outline text-m3-onSurfaceVariant text-xl mr-2">search</span>
+                <input type="text" id="wikiSearch" placeholder="記事内を検索（例：ルンバ、ごちうさ、自作PC...）"
+                    class="bg-transparent border-none outline-none text-sm w-full text-m3-onSurface placeholder-m3-onSurfaceVariant">
+                <span id="searchBadge" class="hidden text-xs bg-m3-primary text-white px-2 py-0.5 rounded-full font-bold">0件</span>
+            </div>
+
+            <!-- Wikiアクションピル（記事 / ノート風切り替え＆テーマアクセント） -->
+            <div class="flex items-center gap-2">
+                <button onclick="showToast('現在「閲覧モード」で表示しています')"
+                    class="flex items-center gap-1.5 bg-m3-secondaryContainer text-m3-onSecondaryContainer px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold m3-spring hover:brightness-95">
+                    <span class="material-symbols-rounded text-lg">article</span>
+                    <span>記事</span>
+                </button>
+                <button onclick="showToast('出典・裏話データ：2026年12月2日時点の最新情報')"
+                    class="flex items-center gap-1.5 bg-m3-surfaceContainerLow hover:bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium m3-spring">
+                    <span class="material-symbols-rounded icon-outline text-lg">history</span>
+                    <span class="hidden sm:inline">履歴</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテナ -->
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-6 sm:py-10">
+
+        <!-- 記事タイトルヘッダー（Expressive Hero Card） -->
+        <div class="bg-gradient-to-br from-m3-primaryContainer via-[#d4f2ff] to-m3-surfaceContainerLowest rounded-m3-xl p-6 sm:p-8 mb-8 border border-m3-primary/15 shadow-sm relative overflow-hidden">
+            <!-- 装飾用背景アイコン -->
+            <span class="material-symbols-rounded absolute -right-6 -bottom-8 text-[180px] text-m3-primary/10 pointer-events-none select-none">
+                deployed_code
+            </span>
+
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1 bg-m3-primary text-m3-onPrimary text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        <span class="material-symbols-rounded text-sm">verified</span>
+                        フリー百科事典風記事
+                    </span>
+                    <span class="inline-flex items-center gap-1 bg-white/80 text-m3-onPrimaryContainer text-xs font-semibold px-3 py-1 rounded-full">
+                        <span class="material-symbols-rounded text-sm text-m3-primary">schedule</span>
+                        最終更新: 2026年12月
+                    </span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-m3-onPrimaryContainer tracking-tight mb-2">
+                    Windows11at
+                </h1>
+                <p class="text-m3-onSurfaceVariant text-sm sm:text-base font-medium flex items-center gap-2">
+                    <span>ウィンドウズイレブンエーティー</span>
+                    <span class="text-m3-outline">•</span>
+                    <span>SNS活動者・動画投稿者・大名古屋帝国考案者</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- 記事本体レイアウト -->
+        <main class="relative">
+
+            <!-- Wikipedia風 Infobox（Material 3 Elevated Card スタイル） -->
+            <aside class="lg:float-right lg:w-[360px] w-full mb-8 lg:ml-8 bg-m3-surfaceContainerLowest rounded-m3-xl border border-m3-outlineVariant/60 shadow-md overflow-hidden m3-spring">
+                <!-- Infobox ヘッダー -->
+                <div class="bg-m3-primary text-m3-onPrimary p-5 text-center relative">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shadow-inner">
+                        <span class="material-symbols-rounded text-4xl">window</span>
+                    </div>
+                    <div class="font-display font-extrabold text-2xl tracking-tight">Windows11at</div>
+                    <div class="inline-block mt-1.5 bg-white/15 backdrop-blur-sm px-3 py-0.5 rounded-full text-xs font-medium">
+                        SNS活動者・動画投稿者
+                    </div>
+                </div>
+
+                <!-- Infobox データテーブル -->
+                <div class="p-3">
+                    <table class="w-full text-sm border-collapse">
+                        <tbody class="divide-y divide-m3-surfaceContainerHigh">
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary w-[36%] align-top rounded-l-lg">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">record_voice_over</span>
+                                        <span>読み</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">ウィンドウズイレブンエーティー</td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">campaign</span>
+                                        <span>公式呼称</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface font-medium">ウィンドウズ ジュウイチ エーティー</td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">cake</span>
+                                        <span>生年月日</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">10月14日</td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">public</span>
+                                        <span>国籍</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">日本</td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">share</span>
+                                        <span>活動場所</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">
+                                    <a href="#overview" class="wiki-link">X</a>（旧Twitter）・<a href="#overview" class="wiki-link">YouTube</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">category</span>
+                                        <span>活動分野</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs px-2 py-0.5 rounded-full font-medium">ガジェット</span>
+                                        <span class="bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs px-2 py-0.5 rounded-full font-medium">鉄道</span>
+                                        <span class="bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs px-2 py-0.5 rounded-full font-medium">カメラ</span>
+                                        <span class="bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs px-2 py-0.5 rounded-full font-medium">ロボット掃除機</span>
+                                        <span class="bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs px-2 py-0.5 rounded-full font-medium">アニメ</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">favorite</span>
+                                        <span>趣味</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">ガジェット、鉄道模型、写真撮影、アニメ鑑賞</td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">group</span>
+                                        <span>関連人物</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">
+                                    <a href="#related" class="wiki-link">Windowstukareta</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-m3-surfaceContainerLow/70 transition-colors">
+                                <th class="py-2.5 px-3 text-left font-bold text-m3-primary align-top">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-rounded text-base">flag</span>
+                                        <span>創作設定</span>
+                                    </div>
+                                </th>
+                                <td class="py-2.5 px-3 text-m3-onSurface">
+                                    <a href="#overview" class="wiki-link">大名古屋帝国</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </aside>
+
+            <!-- 導入文（Lead Paragraph） -->
+            <div class="text-[15.5px] leading-relaxed text-m3-onSurface mb-6 searchable-block">
+                <p>
+                    <strong class="font-bold text-m3-primary bg-m3-primaryContainer/50 px-1.5 py-0.5 rounded-md">Windows11at</strong>（ウィンドウズイレブンエーティー、10月14日生）は、日本のSNS活動者、動画投稿者。主にX（旧Twitter）およびYouTubeを拠点に活動している。架空の国家設定「<a href="#overview" class="wiki-link">大名古屋帝国</a>」の考案者として知られる。
+                </p>
+            </div>
+
+            <!-- Wikipedia風 目次（Material 3 Surface Container Card） -->
+            <nav aria-label="目次" class="inline-block w-full sm:w-auto sm:min-w-[340px] bg-m3-surfaceContainerLow border border-m3-outlineVariant/60 rounded-m3-lg p-5 mb-8 shadow-sm">
+                <div class="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-m3-outlineVariant/50">
+                    <div class="flex items-center gap-2 font-display font-bold text-base text-m3-onSurface">
+                        <span class="material-symbols-rounded text-m3-primary">toc</span>
+                        <span>目次</span>
+                    </div>
+                    <button id="tocToggleBtn" onclick="toggleToc()" class="text-xs font-bold text-m3-primary bg-m3-primaryContainer/70 hover:bg-m3-primaryContainer px-2.5 py-1 rounded-full transition-colors">
+                        非表示
+                    </button>
+                </div>
+                <ol id="tocList" class="space-y-1.5 text-sm font-medium text-m3-onSurface list-decimal list-inside marker:text-m3-primary marker:font-bold">
+                    <li><a href="#overview" class="hover:text-m3-primary transition-colors">概要</a></li>
+                    <li>
+                        <a href="#history" class="hover:text-m3-primary transition-colors">来歴・人物</a>
+                        <ol class="pl-5 mt-1 space-y-1 text-[13px] text-m3-onSurfaceVariant list-[decimal] list-inside marker:text-m3-secondary">
+                            <li><a href="#childhood" class="hover:text-m3-primary transition-colors">2.1 幼少期・小学生時代</a></li>
+                            <li><a href="#pc" class="hover:text-m3-primary transition-colors">2.2 PC・自作歴</a></li>
+                            <li><a href="#meme" class="hover:text-m3-primary transition-colors">2.3 ネットミームへの傾倒</a></li>
+                            <li><a href="#food" class="hover:text-m3-primary transition-colors">2.4 グルメ・関東遠征</a></li>
+                        </ol>
+                    </li>
+                    <li><a href="#anime" class="hover:text-m3-primary transition-colors">アニメへの傾倒・推し活</a></li>
+                    <li><a href="#secrets" class="hover:text-m3-primary transition-colors">非公開エピソード（裏話）</a></li>
+                    <li>
+                        <a href="#devices" class="hover:text-m3-primary transition-colors">所有機材・遍歴</a>
+                        <ol class="pl-5 mt-1 space-y-1 text-[13px] text-m3-onSurfaceVariant list-[decimal] list-inside marker:text-m3-secondary">
+                            <li><a href="#phones" class="hover:text-m3-primary transition-colors">5.1 スマートフォン遍歴</a></li>
+                            <li><a href="#camera" class="hover:text-m3-primary transition-colors">5.2 カメラ機材</a></li>
+                            <li><a href="#robot" class="hover:text-m3-primary transition-colors">5.3 ロボット掃除機</a></li>
+                            <li><a href="#audio" class="hover:text-m3-primary transition-colors">5.4 オーディオ機器</a></li>
+                        </ol>
+                    </li>
+                    <li><a href="#related" class="hover:text-m3-primary transition-colors">関連項目</a></li>
+                </ol>
+            </nav>
+
+            <!-- セクション 1: 概要 -->
+            <section class="mb-10 searchable-block">
+                <h2 id="overview" class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-4">
+                    <span class="w-9 h-9 rounded-xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">info</span>
+                    </span>
+                    <span>概要</span>
+                </h2>
+                <div class="space-y-4 text-[15px] leading-[1.85] text-m3-onSurface">
+                    <p>
+                        X（旧Twitter）を中心に、スマートフォンやPC、カメラなどのガジェット、鉄道、ロボット掃除機、アニメに関する話題を発信しているSNSユーザーである。YouTubeにおいては、鉄道模型（Nゲージ）やロボット掃除機の挙動、PCパーツなどに関するショート動画を投稿している。公式の呼び方は「<strong>ウィンドウズ　ジュウイチ　エーティー</strong>」である。
+                    </p>
+                    <div class="inline-flex items-center gap-2 bg-m3-surfaceContainerLow border border-m3-outlineVariant/50 px-4 py-2 rounded-full text-sm">
+                        <span class="material-symbols-rounded text-m3-primary text-lg">straighten</span>
+                        <span>身長は<strong>165cm前後</strong>（163〜168cmとされる）。</span>
+                    </div>
+                    <p>
+                        同じくSNSで活動する<strong class="text-m3-primary font-bold">Windowstukareta</strong>とは現実世界での友人（リア友）であり、本人の公開によってその関係性が広く知られている。また、愛知県を掌握した後に岐阜県海津市および三重県桑名市へと勢力を拡大しているとする妄想国家「<strong class="text-m3-primary font-bold">大名古屋帝国</strong>」の考案者である。
+                    </p>
+                </div>
+            </section>
+
+            <div class="clear-both"></div>
+
+            <!-- セクション 2: 来歴・人物 -->
+            <section class="mb-10 searchable-block">
+                <h2 id="history" class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-5">
+                    <span class="w-9 h-9 rounded-xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">person_book</span>
+                    </span>
+                    <span>来歴・人物</span>
+                </h2>
+
+                <div class="space-y-6 text-[15px] leading-[1.85]">
+                    <div>
+                        <h3 id="childhood" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-m3-primary mb-2">
+                            <span class="material-symbols-rounded text-xl">train</span>
+                            <span>幼少期・小学生時代</span>
+                        </h3>
+                        <p>
+                            本人の記憶によれば3歳の頃から鉄道を好んでおり、幼稚園から小学校低学年にかけてはCore i5-3470・RAM 4GBを搭載したHP製デスクトップPCを使用してペーパークラフトを印刷していた。小学校3〜4年生の頃には鉄道模型を始め、最低でも2年以上のキャリアを持つ。一方で、小学生時代はリア友であるWindowstukaretaの趣味（給湯器、エアコン、ルンバなど）に振り回された影響から、一般的な小学生が持ち得ない住宅設備や家電に関する「無駄な知識」を豊富に習得することとなった。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 id="pc" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-m3-primary mb-2">
+                            <span class="material-symbols-rounded text-xl">memory</span>
+                            <span>PC・自作歴</span>
+                        </h3>
+                        <p>
+                            2025年1月、初めての自分専用PCとして富士通製のノートパソコン「FMVU26001（LIFEBOOK U939/C）」を所持し始めた。その1年後の2026年1月には人生初の自作PCを制作したが、面倒臭がりな性格ゆえに配線処理をサボった結果、同年秋にXへPCの写真を投稿した際、「配線直しなよ」と指摘を受けている。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 id="meme" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-m3-primary mb-2">
+                            <span class="material-symbols-rounded text-xl">forum</span>
+                            <span>ネットミームへの傾倒</span>
+                        </h3>
+                        <p>
+                            淫夢厨を自認しており、SNS上で頻繁に淫夢ネタを多用している（ただし、毎日『INMU KING』を聴き続けているWindowstukaretaに比べればまだ穏健であるとされる）。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 id="food" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-m3-primary mb-2">
+                            <span class="material-symbols-rounded text-xl">ramen_dining</span>
+                            <span>グルメ・関東遠征</span>
+                        </h3>
+                        <p>
+                            かなりのグルメとして知られる一方、頻繁に行う関東遠征の移動中は電車内でコンビニ飯（ビニ飯）を食べるのを定番としている。2026年11月の関東遠征時には、昼食として「箱根そば」を食した。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- セクション 3: アニメへの傾倒・推し活 -->
+            <section class="mb-10 searchable-block">
+                <h2 id="anime" class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-5">
+                    <span class="w-9 h-9 rounded-xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">auto_awesome</span>
+                    </span>
+                    <span>アニメへの傾倒・推し活</span>
+                </h2>
+
+                <p class="text-[15px] leading-[1.85] mb-5">
+                    2025年まではアニメに対して一切興味を示していなかったが、2026年に入り急激にアニメ視聴へと傾倒した。
+                </p>
+
+                <!-- タイムライン風カードグリッド（M3 Expressive） -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-lg p-5 m3-spring m3-hover-lift">
+                        <div class="inline-flex items-center gap-1.5 bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+                            <span class="material-symbols-rounded text-sm">event</span>
+                            <span>2026年4月以前</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-m3-onSurface">
+                            久しぶりにアニメを視聴した際、『葬送のフリーレン』全期をスキップすることなく完走。この実績により、集中力が続かない「ドパガキ」ではないことが証明された（対照的に、Windows11atの自宅でショート動画を大量に視聴するWindowstukaretaは「恐らくドパガキ」と推測されている）。
+                        </p>
+                    </div>
+
+                    <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-lg p-5 m3-spring m3-hover-lift">
+                        <div class="inline-flex items-center gap-1.5 bg-m3-primaryContainer text-m3-onPrimaryContainer text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+                            <span class="material-symbols-rounded text-sm">favorite</span>
+                            <span>2026年4月29日</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-m3-onSurface">
+                            『ご注文はうさぎですか？（ごちうさ）』を初視聴。本格的にアニメを好きになった最初の作品であり、当初は恥ずかしさからこっそりと視聴していた。現在では大量のアニメグッズを収集する姿が定着しているため、かつてアニメに無関心であったことや隠れて視聴していた過去は周囲から信じられにくいが、本人によれば事実であり、「大体の人が最初はそうだろう」と予想している。
+                        </p>
+                    </div>
+
+                    <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-lg p-5 m3-spring m3-hover-lift">
+                        <div class="inline-flex items-center gap-1.5 bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+                            <span class="material-symbols-rounded text-sm">event</span>
+                            <span>2026年10月7日</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-m3-onSurface">
+                            『スロウスタート』を初視聴。
+                        </p>
+                    </div>
+
+                    <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-lg p-5 m3-spring m3-hover-lift">
+                        <div class="inline-flex items-center gap-1.5 bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+                            <span class="material-symbols-rounded text-sm">help</span>
+                            <span>視聴開始日不明</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-m3-onSurface">
+                            『きんいろモザイク』『まちカドまぞく』『NEW GAME!』も視聴済みであるが、視聴開始日は本人も忘却しているため不明となっている。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- セクション 4: 非公開エピソード（裏話） -->
+            <section class="mb-10 searchable-block">
+                <h2 id="secrets" class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-5">
+                    <span class="w-9 h-9 rounded-xl bg-m3-tertiaryContainer text-m3-onTertiaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">lock_open</span>
+                    </span>
+                    <span>非公開エピソード（裏話）</span>
+                </h2>
+
+                <!-- M3 Tertiary Container を使った特別コールアウト -->
+                <div class="bg-m3-tertiaryContainer/45 border border-m3-tertiary/25 rounded-m3-xl p-6 space-y-5">
+                    <div class="bg-white/80 rounded-m3-md p-4 sm:p-5 shadow-xs">
+                        <h3 class="flex items-center gap-2 font-display font-bold text-lg text-m3-onTertiaryContainer mb-2">
+                            <span class="material-symbols-rounded text-m3-tertiary">celebration</span>
+                            <span>チノ（香風智乃）生誕祭計画</span>
+                        </h3>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-m3-onSurface">
+                            『ご注文はうさぎですか？』の登場人物であるチノ（香風智乃）を推しており、2026年12月2日時点では公に明かされていないものの、2日後の12月4日に迎える同キャラクターの誕生日に向けて、祭壇の設営やスイーツの準備などを極秘裏に計画している。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/80 rounded-m3-md p-4 sm:p-5 shadow-xs">
+                        <h3 class="flex items-center gap-2 font-display font-bold text-lg text-m3-onTertiaryContainer mb-2">
+                            <span class="material-symbols-rounded text-m3-tertiary">shopping_bag</span>
+                            <span>『きんいろモザイク』ポップアップ購入品</span>
+                        </h3>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-m3-onSurface">
+                            2026年11月の関東遠征時に訪れた『きんいろモザイク』のポップアップショップにおいて、表向きは購入品の詳細を伏せているが、実際にはアクリルスタンド、タペストリー、Tシャツ、アクリルキーホルダーの4点を購入している。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- セクション 5: 所有機材・遍歴 -->
+            <section class="mb-10 searchable-block">
+                <h2 id="devices" class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-5">
+                    <span class="w-9 h-9 rounded-xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">devices</span>
+                    </span>
+                    <span>所有機材・遍歴</span>
+                </h2>
+
+                <div class="space-y-8">
+                    <!-- 5.1 スマートフォン遍歴 -->
+                    <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-xl p-5 sm:p-6 shadow-xs">
+                        <h3 id="phones" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-m3-primary mb-2">
+                            <span class="material-symbols-rounded text-2xl">smartphone</span>
+                            <span>スマートフォン遍歴</span>
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-m3-onSurfaceVariant mb-4">
+                            多数の端末を乗り継いでおり、一部はリア友のWindowstukaretaへの譲渡や、同氏による文鎮化など波乱の経緯を辿っている。
+                        </p>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <li class="flex items-start gap-3 bg-m3-surfaceContainerLow p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onSurface">iPhone 8</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant mt-0.5">後にWindowstukaretaへ譲渡</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-m3-surfaceContainerLow p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onSurface">Google Pixel 7a</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant mt-0.5">Windowstukaretaへ譲渡、後にカメラ結露</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-m3-surfaceContainerLow p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onSurface">Xperia 1 V</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant mt-0.5">破壊し売却</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-m3-surfaceContainerLow p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onSurface">Xperia 5</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-m3-surfaceContainerLow p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onSurface">Nothing Phone (2a)（np2a）</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant mt-0.5">後にWindowstukaretaの手により文鎮化</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-m3-primaryContainer/50 border border-m3-primary/30 p-3.5 rounded-m3-md">
+                                <span class="w-6 h-6 rounded-full bg-m3-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                <div class="text-sm">
+                                    <div class="font-bold text-m3-onPrimaryContainer">AQUOS R7</div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- 5.2〜5.4 カメラ・ルンバ・オーディオ（3カラムカード） -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- カメラ機材 -->
+                        <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-xl p-5 shadow-xs flex flex-col">
+                            <h3 id="camera" class="flex items-center gap-2 font-display font-bold text-lg text-m3-primary mb-2">
+                                <span class="material-symbols-rounded text-2xl">photo_camera</span>
+                                <span>カメラ機材</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-m3-onSurfaceVariant mb-3 leading-relaxed">
+                                カメラ愛好家でもあり、リコーイメージング（PENTAX）の一眼レフカメラを使用している。
+                            </p>
+                            <ul class="space-y-2.5 text-sm mt-auto">
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm">
+                                    <div class="font-bold text-m3-onSurface">PENTAX K-50</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant">親族からの借用機。初期に使用</div>
+                                </li>
+                                <li class="bg-m3-primaryContainer/40 p-3 rounded-m3-sm border border-m3-primary/20">
+                                    <div class="font-bold text-m3-onPrimaryContainer">PENTAX KF</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant">2026年2月頃に貯金で購入した現在の愛機</div>
+                                </li>
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm">
+                                    <div class="font-bold text-m3-onSurface">smc PENTAX-F ZOOM 70-200mm F4-5.6</div>
+                                    <div class="text-xs text-m3-onSurfaceVariant">3,000円で購入した現在愛用の望遠ズームレンズ</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- ロボット掃除機 -->
+                        <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-xl p-5 shadow-xs flex flex-col">
+                            <h3 id="robot" class="flex items-center gap-2 font-display font-bold text-lg text-m3-primary mb-2">
+                                <span class="material-symbols-rounded text-2xl">smart_toy</span>
+                                <span>ロボット掃除機</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-m3-onSurfaceVariant mb-3 leading-relaxed">
+                                現時点で3台のルンバを所有している。
+                            </p>
+                            <ul class="space-y-2.5 text-sm mt-auto">
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm font-bold text-m3-onSurface flex items-center gap-2">
+                                    <span class="material-symbols-rounded text-m3-primary text-base">check_circle</span>
+                                    <span>Roomba i3+</span>
+                                </li>
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm font-bold text-m3-onSurface flex items-center gap-2">
+                                    <span class="material-symbols-rounded text-m3-primary text-base">check_circle</span>
+                                    <span>Roomba Combo j7+</span>
+                                </li>
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm">
+                                    <div class="font-bold text-m3-onSurface flex items-center gap-2">
+                                        <span class="material-symbols-rounded text-m3-secondary text-base">swap_horiz</span>
+                                        <span>Roomba Combo Essential</span>
+                                    </div>
+                                    <div class="text-xs text-m3-onSurfaceVariant mt-0.5 pl-6">現在はWindowstukaretaへ貸し出し中</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- オーディオ機器 -->
+                        <div class="bg-m3-surfaceContainerLowest border border-m3-outlineVariant/60 rounded-m3-xl p-5 shadow-xs flex flex-col">
+                            <h3 id="audio" class="flex items-center gap-2 font-display font-bold text-lg text-m3-primary mb-2">
+                                <span class="material-symbols-rounded text-2xl">headphones</span>
+                                <span>オーディオ機器</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-m3-onSurfaceVariant mb-3 leading-relaxed">
+                                オーディオ分野にも興味を持ち、10月14日の誕生日プレゼントとして以下の機材を入手した。
+                            </p>
+                            <ul class="space-y-2.5 text-sm mt-auto">
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm font-bold text-m3-onSurface flex items-center gap-2">
+                                    <span class="material-symbols-rounded text-m3-primary text-base">album</span>
+                                    <span>ソニー ウォークマン NW-ZX507</span>
+                                </li>
+                                <li class="bg-m3-surfaceContainerLow p-3 rounded-m3-sm font-bold text-m3-onSurface flex items-center gap-2">
+                                    <span class="material-symbols-rounded text-m3-primary text-base">earbuds</span>
+                                    <span>水月雨（MOONDROP） 竹-CHU II</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- セクション 6: 関連項目 -->
+            <section class="mb-10 searchable-block" id="related">
+                <h2 class="flex items-center gap-2.5 font-display font-bold text-2xl sm:text-[26px] text-m3-onSurface border-b-2 border-m3-primary/30 pb-2 mb-4">
+                    <span class="w-9 h-9 rounded-xl bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <span class="material-symbols-rounded text-xl">link</span>
+                    </span>
+                    <span>関連項目</span>
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#overview" onclick="showToast('「Windowstukareta」の関連ページリンク（未作成）')"
+                        class="inline-flex items-center gap-2 bg-m3-secondaryContainer hover:bg-m3-primaryContainer text-m3-onSecondaryContainer hover:text-m3-onPrimaryContainer px-4 py-2.5 rounded-full text-sm font-bold m3-spring shadow-xs">
+                        <span class="material-symbols-rounded text-lg">person</span>
+                        <span>Windowstukareta</span>
+                    </a>
+                    <a href="#robot" onclick="showToast('「Roombaj5」の関連ページリンク（未作成）')"
+                        class="inline-flex items-center gap-2 bg-m3-secondaryContainer hover:bg-m3-primaryContainer text-m3-onSecondaryContainer hover:text-m3-onPrimaryContainer px-4 py-2.5 rounded-full text-sm font-bold m3-spring shadow-xs">
+                        <span class="material-symbols-rounded text-lg">cleaning_services</span>
+                        <span>Roombaj5</span>
+                    </a>
+                    <a href="#overview" onclick="showToast('「大名古屋帝国」の関連ページリンク（未作成）')"
+                        class="inline-flex items-center gap-2 bg-m3-secondaryContainer hover:bg-m3-primaryContainer text-m3-onSecondaryContainer hover:text-m3-onPrimaryContainer px-4 py-2.5 rounded-full text-sm font-bold m3-spring shadow-xs">
+                        <span class="material-symbols-rounded text-lg">castle</span>
+                        <span>大名古屋帝国</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- フッター -->
+            <footer class="mt-12 pt-6 border-t border-m3-outlineVariant/60 text-m3-onSurfaceVariant text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <p class="font-medium text-m3-onSurface">本ページはWikipedia風のデザインを模した非公式ページです。</p>
+                    <p class="mt-1">最終更新：2026年12月 • Styled with Material 3 Expressive (Cyan Palette)</p>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="inline-flex items-center gap-1.5 bg-m3-primary text-m3-onPrimary px-4 py-2 rounded-full text-xs font-bold shadow-sm hover:brightness-110 m3-spring">
+                    <span class="material-symbols-rounded text-base">arrow_upward</span>
+                    <span>ページの先頭へ戻る</span>
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Material 3 Snackbar (通知用) -->
+    <div id="m3Snackbar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-[#171c1e] text-[#f5fafd] px-5 py-3 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5">
+            <span class="material-symbols-rounded text-m3-primaryContainer text-lg">info</span>
+            <span id="snackbarText">メッセージ</span>
+        </div>
+    </div>
+
+    <script>
+        // 目次の開閉機能（Wikipedia標準機能）
+        function toggleToc() {
+            const list = document.getElementById('tocList');
+            const btn = document.getElementById('tocToggleBtn');
+            if (list.classList.contains('hidden')) {
+                list.classList.remove('hidden');
+                btn.textContent = '非表示';
+            } else {
+                list.classList.add('hidden');
+                btn.textContent = '表示';
+            }
+        }
+
+        // Material 3 Snackbar 通知
+        let toastTimer;
+        function showToast(message) {
+            const snackbar = document.getElementById('m3Snackbar');
+            const text = document.getElementById('snackbarText');
+            text.textContent = message;
+            snackbar.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                snackbar.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        // 記事内リアルタイム検索ハイライト（セクション単位）
+        const searchInput = document.getElementById('wikiSearch');
+        const searchBadge = document.getElementById('searchBadge');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim().toLowerCase();
+                const blocks = document.querySelectorAll('.searchable-block');
+                let matchCount = 0;
+
+                blocks.forEach(block => {
+                    if (!query) {
+                        block.classList.remove('ring-2', 'ring-m3-primary', 'bg-m3-primaryContainer/20', 'rounded-m3-lg', 'p-2');
+                        return;
+                    }
+                    if (block.textContent.toLowerCase().includes(query)) {
+                        matchCount++;
+                        block.classList.add('ring-2', 'ring-m3-primary', 'bg-m3-primaryContainer/20', 'rounded-m3-lg', 'p-2');
+                    } else {
+                        block.classList.remove('ring-2', 'ring-m3-primary', 'bg-m3-primaryContainer/20', 'rounded-m3-lg', 'p-2');
+                    }
+                });
+
+                if (query) {
+                    searchBadge.textContent = `${matchCount}件`;
+                    searchBadge.classList.remove('hidden');
+                } else {
+                    searchBadge.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
